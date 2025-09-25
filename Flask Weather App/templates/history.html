@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-3">Последни 10 измервания — {{ city }}</h2>
+
+{% if samples %}
+<table class="table table-sm table-striped">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Време</th>
+      <th>Темп (°C)</th>
+      <th>Влажност (%)</th>
+      <th>Описание</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for s in samples %}
+    <tr>
+      <td>{{ loop.index }}</td>
+      <td>{{ s.created_at }}</td>
+      <td>{{ s.temp }}</td>
+      <td>{{ s.humidity }}</td>
+      <td>{{ s.description }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% if stats %}
+<div class="alert alert-secondary">
+  <div><b>Измервания:</b> {{ stats.count }}</div>
+  <div><b>Температура:</b> avg={{ stats.temp_avg }}°C, min={{ stats.temp_min }}°C, max={{ stats.temp_max }}°C</div>
+  <div><b>Влажност:</b> avg={{ stats.hum_avg }}%, min={{ stats.hum_min }}%, max={{ stats.hum_max }}%</div>
+</div>
+{% endif %}
+<a href="{{ url_for('index') }}" class="btn btn-outline-primary">Назад</a>
+{% else %}
+<div class="alert alert-warning">Няма записани измервания за {{ city }}.</div>
+<a href="{{ url_for('index') }}" class="btn btn-outline-primary">Назад</a>
+{% endif %}
+{% endblock %}
